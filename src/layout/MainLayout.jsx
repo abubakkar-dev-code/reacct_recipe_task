@@ -8,7 +8,7 @@ const MainLayout = () => {
   return (
     <div className="flex">
       <aside
-        className={` ${isDrawyerOpen ? "w-[20%]" : "w-15"} border border-gray-300 p-4 transition-all duration-300`}
+        className={` ${isDrawyerOpen ? "w-[20%]" : "w-15"} border border-gray-300 p-4 transition-all duration-300 ease-in-out`}
       >
         <Sidebar
           isDrawyerOpen={isDrawyerOpen}

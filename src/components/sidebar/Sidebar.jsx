@@ -8,9 +8,9 @@ import { CgLogIn } from "react-icons/cg";
 const Sidebar = ({ isDrawyerOpen, setIsDrawyerOpen }) => {
   const links = [
     { title: "Home", path: "/", icon: <MdSpaceDashboard /> },
-    { title: "Recipes", path: "#", icon: <GiMeal /> },
-    { title: "Ingredients", path: "#", icon: <GiFriedFish /> },
-    { title: "Meal Plan", path: "#", icon: <GiCook /> },
+    { title: "Recipes", path: "/hom", icon: <GiMeal /> },
+    { title: "Ingredients", path: "/gf", icon: <GiFriedFish /> },
+    { title: "Meal Plan", path: "/ere", icon: <GiCook /> },
   ];
   return (
     <div>
@@ -22,8 +22,15 @@ const Sidebar = ({ isDrawyerOpen, setIsDrawyerOpen }) => {
         className={`flex flex-col gap-20 mt-10 ${isDrawyerOpen ? "" : "mt-18 gap-20"}`}
       >
         {links.map((link) => (
-          <div>
-            <NavLink to={link.path} className="flex gap-5">
+          <div key={link.title}>
+            <NavLink
+              to={link.path}
+              className={({ isActive }) =>
+                `${links} flex gap-5 ${
+                  isActive ? "text-orange-600" : "text-black"
+                }`
+              }
+            >
               <span className="inline-block text-xl">{link.icon}</span>
               <p className={`text-xl ${isDrawyerOpen ? "" : "hidden"}`}>
                 {link.title}
