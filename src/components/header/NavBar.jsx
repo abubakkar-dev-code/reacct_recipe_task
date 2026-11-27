@@ -13,7 +13,7 @@ const NavBar = () => {
   ];
 
   return (
-    <div className="px-10 py-3  shadow-lg">
+    <div className="px-4 py-3 shadow-lg sm:px-6 lg:px-10">
       <div className=" flex flex-wrap items-center gap-x-2">
         <Logo/>
         <p className="order-1 text-xl font-bold text-black sm:text-2xl">

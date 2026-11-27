@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import NavBar from "../components/header/NavBar";
 import Sidebar from "../components/sidebar/Sidebar";
@@ -6,20 +6,22 @@ import Sidebar from "../components/sidebar/Sidebar";
 const MainLayout = () => {
   const [isDrawyerOpen, setIsDrawyerOpen] = useState(false);
   return (
-    <div className="flex">
+    <div className="flex min-h-screen flex-col sm:flex-row">
       <aside
-        className={` ${isDrawyerOpen ? "w-[20%]" : "w-15"} border border-gray-300 p-4 transition-all duration-300 ease-in-out`}
+        className={`w-full shrink-0 border-b border-gray-300 p-3 transition-all duration-300 ease-in-out sm:min-h-screen sm:border-b-0 sm:border-r sm:p-4 ${
+          isDrawyerOpen ? "sm:w-56" : "sm:w-20"
+        }`}
       >
         <Sidebar
           isDrawyerOpen={isDrawyerOpen}
           setIsDrawyerOpen={setIsDrawyerOpen}
         />
       </aside>
-      <div className="w-[80%] flex-1">
+      <div className="min-w-0 flex-1">
         <header>
           <NavBar />
         </header>
-        <main className="mt-10">
+        <main className="mt-4 sm:mt-8">
           <Outlet />
         </main>
         {/* <footer>Footer</footer> */}

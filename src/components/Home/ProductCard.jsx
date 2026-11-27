@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   FaStar,
   FaClock,
@@ -69,7 +69,7 @@ const ProductCard = ({ recipe = {} }) => {
           </span>
         ) : null}
       </div>
-      <div className="grid grid-rows-[auto_auto_auto_1fr_auto] gap-3 p-5">
+      <div className="grid grid-rows-[auto_auto_auto_1fr_auto] gap-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-1.5">
           {tags.map((tag, index) => (
             <span

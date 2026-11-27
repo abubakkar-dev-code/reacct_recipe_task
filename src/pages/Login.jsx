@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Login = () => {
+  const navigate = useNavigate()
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -25,7 +27,7 @@ const Login = () => {
   };
 
   return (
-    <section className="w-full max-w-[420px] py-5 sm:px-3 sm:py-8">
+    <section className="w-full max-w-md px-1 py-5 sm:px-3 sm:py-8">
       <div className="mb-7 flex items-center justify-center gap-2.5">
         <svg
           aria-hidden="true"
@@ -119,6 +121,7 @@ const Login = () => {
         <button
           className="w-full rounded-xl bg-[#ff7b32] px-5 py-4 text-sm font-bold text-white transition hover:bg-[#f36b22] focus:outline-none focus:ring-4 focus:ring-orange-200"
           type="submit"
+          onClick={() => navigate('/dashboard')}
         >
           Login
         </button>

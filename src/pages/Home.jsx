@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import ProductCard from "../components/Home/ProductCard";
 import useFetch from "../hooks/UseFetch";
 
@@ -16,19 +16,19 @@ const Home = () => {
   const filteredSearch = visibleRecipes.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase()),
   );
-  console.log(filteredSearch,"search results");
+  console.log(filteredSearch, "search results");
 
   return (
-    <main className="min-h-screen bg-[#fafafa] px-6 py-8">
-      <div className="px-18">
-        <div className="flex justify-between">
-          <h1 className="mb-6 text-3xl font-bold text-gray-900 sm:text-4xl">
+    <main className="min-h-screen bg-[#fafafa] px-4 py-6 sm:px-6 sm:py-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <h1 className="text-2xl font-bold text-gray-900 sm:text-4xl">
             Recipe Results
           </h1>
-          <div>
+          <div className="w-full sm:w-auto">
             <input
               aria-label="Search recipes"
-              className="min-w-0 flex-1 w-80 rounded-lg px-4 py-3 border border-gray-400 bg-transparent text-sm outline-none placeholder:text-gray-500"
+              className="w-full rounded-lg border border-gray-400 bg-transparent px-4 py-3 text-sm outline-none placeholder:text-gray-500 sm:w-72"
               placeholder="Search"
               type="search"
               value={search}
@@ -49,7 +49,7 @@ const Home = () => {
           <>
             <section
               aria-label="Recipe results"
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3"
             >
               {filteredSearch.map((recipe) => (
                 <ProductCard key={recipe.id} recipe={recipe} />
@@ -59,7 +59,7 @@ const Home = () => {
             {totalPages > 1 && (
               <nav
                 aria-label="Recipe pagination"
-                className="mt-8 flex items-center justify-center gap-5"
+                className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-5"
               >
                 <button
                   className="rounded-full bg-yellow-400 px-5 py-2 text-sm font-bold text-gray-900 transition-colors hover:bg-yellow-500 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-500"
